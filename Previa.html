@@ -1,0 +1,204 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>SemPilha OS · Demonstração</title>
+<style>
+*{box-sizing:border-box}body{background:#101416;color:#f6fbff;margin:0;padding:2.5vw 4.7vw;font:1.45vw "Segoe UI",sans-serif}
+header,footer,section{display:flex;align-items:center;gap:1.25vw}
+header img{width:4.4vw}strong,time{font-size:2.6vw;letter-spacing:-.1vw}strong{margin-right:auto;margin-left:-1vw}
+button{background:#22292b;color:inherit;font:inherit;border:0;border-radius:1.1vw;padding:.9vw 1.55vw;cursor:pointer}
+button:focus{outline:.32vw solid #92ff9c;outline-offset:-.32vw;background:#193c29}
+h2{font-size:2vw;font-weight:500;margin:2vw 0 1.1vw}
+section button{width:14.06vw;height:9.55vw;padding:0;display:grid;place-content:center;justify-items:center;gap:.5vw;font-weight:500}
+#favorites button{height:12.35vw;font-size:1.65vw}
+i{background:var(--bg);color:var(--fg);width:4.7vw;aspect-ratio:1;border-radius:25%;display:grid;place-items:center;font:bold 2.3vw Arial;letter-spacing:-.12vw}
+#favorites i{width:6.55vw;font-size:3.25vw}
+section{margin-bottom:1.1vw}
+footer{color:#b2c4bc;margin-top:2vw;font-size:1.3vw}kbd{font:inherit;color:white;border:1px solid #53667a;border-radius:.4vw;padding:.2vw .55vw}small{margin-left:auto}
+output{position:fixed;bottom:9%;left:50%;transform:translateX(-50%);background:#ecfffa;color:#101416;border-radius:2vw;padding:1vw 2vw}output:empty{display:none}
+dialog{background:#101416;color:white;border:1px solid #53667a;border-radius:1.5vw;width:38vw;padding:2vw}dialog::backdrop{background:#030811bf}dialog button{width:100%;margin:.3vw 0}dialog h2{margin-top:0}dialog p{color:#b2c4bc}
+.advanced #favorites{background:linear-gradient(140deg,#47604e,#242d2a,#32483c);padding:.75vw;border:1px solid #668975;border-radius:1.75vw}
+.advanced #favorites button{width:13.8vw;background-color:#15231aa6}
+.advanced #favorites button:focus{background-color:#193c29}
+.advanced section:not(#favorites) button{height:8vw}
+.advanced section:not(#favorites) i{width:4vw}
+.advanced h2{margin:1.1vw 0 .75vw}
+.advanced footer{margin-top:1vw}
+.advanced section{margin-bottom:.8vw}
+#menu{max-height:80vh;overflow:auto}
+#welcome{width:48vw;padding:1.4vw 2vw}
+#welcome button{padding:.68vw 1vw}
+#downloader{color:#ffb469}
+#welcome p{line-height:1.4;margin:.9vw 0}
+#welcome button{text-align:left}
+#welcome small{display:block;color:#b2c4bc;margin:.8vw 0}
+#result{color:#92ff9c;display:block;min-height:2vw}
+strong{font-size:2vw;letter-spacing:-.08vw;white-space:nowrap}
+header{gap:.95vw}header button{padding:.86vw 1.18vw}
+body{background:radial-gradient(ellipse at 17% 27%,#1e352b,transparent 43%),#101416;min-height:100vh}
+button{background:linear-gradient(#293132,#202628);box-shadow:inset 0 1px #ffffff12}
+button:focus{background:#193c29;box-shadow:0 0 1.4vw #73ff8d40,inset 0 0 1vw #90ff9618}
+#favorites button{border-radius:1.6vw}
+h2{letter-spacing:-.045vw}
+</style>
+<header><img src="res/drawable/icon.png" alt=""><strong>SemPilha OS</strong><button id="inputs">Entradas</button><button>Play Store</button><button>Configurações</button><button id="mode">Ativar Avançado</button><button id="intro">Boas-vindas</button><time></time></header>
+<main></main>
+<footer><kbd>← ↑ ↓ →</kbd>Navegar <kbd>Enter</kbd>Selecionar <kbd>Esc</kbd>Voltar <small>Prévia para PC</small></footer>
+<dialog aria-labelledby="hdmi"><h2 id="hdmi">Entradas HDMI</h2>
+<button>HDMI 1</button><button>HDMI 2</button><button>HDMI 3</button>
+<p>Se a fonte não mudar, pressione Source ou Input no controle da TV, escolha a entrada e confirme com OK.</p>
+<button onclick="this.parentNode.close()">Voltar</button></dialog>
+<dialog id="menu" aria-labelledby="title"></dialog><dialog id="welcome" aria-labelledby="greeting">
+<h2 id="greeting">Boas-vindas ao SemPilha OS</h2>
+<p>Escolha um app para consultar na Play Store. A instalação é opcional e feita na loja.</p>
+<button>Buscar · Netflix</button><button>Buscar · Prime Video</button><button>Buscar · Play to Peer</button><button>Buscar · Haze Pro</button>
+<button id="downloader" data-url="https://play.google.com/store/apps/details?id=com.esaba.downloader">↓ Ver ficha · Downloader by AFTVnews</button>
+<small>Play to Peer e Haze Pro são buscas sem ficha confirmada. A grafia de Haze Pro é incerta. Confira o desenvolvedor antes de instalar.</small>
+<span id="result" role="status"></span>
+<button id="skip">Pular e ir ao início</button>
+</dialog><output></output>
+<script>
+const apps=[
+['Disney+','D+','123c91'],['Globoplay','g','ed374a'],['Max','max','2545e8'],['Netflix','N','080808','ef1029'],
+['Plex','❯','272728','ffb000'],['Prime Video','p','008cd2'],['Spotify','≋','1ed760','111111'],['TV ao vivo','TV','16746e'],
+['Twitch','T','8645ef'],['VLC','▲','ff791c'],['YouTube','▶','ec1111'],['YouTube Music','♫','be163a']]
+let favorites=[3,5,10],editing=false,timer
+try{favorites=JSON.parse(localStorage.brisaFav)}catch{}
+const $=s=>document.querySelector(s)
+function clock(){$('time').textContent=new Date().toTimeString().slice(0,5)}
+clock();setInterval(clock,10000)
+function notice(s){clearTimeout(timer);$('output').textContent=s;timer=setTimeout(()=>$('output').textContent='',2000)}
+function demo(s){notice('Simulação · Abrir '+s)}
+document.querySelectorAll('header button').forEach(b=>b.onclick=()=>demo(b.textContent))
+const panel=$('dialog')
+$('#inputs').onclick=()=>panel.showModal()
+panel.querySelectorAll('button').forEach((b,i)=>{
+ if(i<3)b.onclick=()=>{panel.close();demo(b.textContent)}
+})
+const menu=$('#menu'),footer=$('footer').innerHTML
+let advanced=false,press
+try{advanced=localStorage.brisaMode==='advanced'}catch{}
+const welcome=$('#welcome')
+function greet(){
+ $('#result').textContent=''
+ welcome.showModal()
+ try{localStorage.brisaWelcome='seen'}catch{}
+}
+$('#intro').onclick=greet
+$('#skip').onclick=()=>{welcome.close();$('#favorites button').focus()}
+welcome.querySelectorAll('button:not(#skip)').forEach(b=>b.onclick=()=>{
+ $('#result').textContent=b.dataset.url?'Simulação · Ficha do Downloader by AFTVnews':'Simulação · Busca na Play Store por '+b.textContent.split(' · ')[1]
+})
+function switchMode(){
+ advanced=!advanced
+ editing=false
+ try{localStorage.brisaMode=advanced?'advanced':'simple'}catch{notice('Alteração válida só nesta sessão')}
+ render()
+}
+$('#mode').onclick=switchMode
+function show(title,actions){
+ menu.innerHTML='<h2 id="title"></h2>'
+ $('#title').textContent=title
+ for(const [name,fn] of actions){
+  const b=document.createElement('button')
+  b.textContent=name
+  b.onclick=()=>{menu.close();fn()}
+  menu.append(b)
+ }
+ menu.showModal()
+ menu.scrollTop=0
+}
+function quick(){
+ show('Acesso rápido',[
+  ['Entradas HDMI',()=>panel.showModal()],
+  ...['Rede','Som','Configurações'].map(name=>[name,()=>demo(name)]),
+  ['Voltar ao Simples',switchMode],['Boas-vindas',greet]])
+}
+function save(n){
+ try{localStorage.brisaFav=JSON.stringify(favorites)}catch{notice('Alteração válida só nesta sessão')}
+ render((favorites.includes(n)?'#fav':'#app')+n)
+}
+function options(n){
+ const from=favorites.indexOf(n),actions=[]
+ if(from<0&&favorites.length<5)actions.push(['Adicionar aos favoritos',()=>{favorites.push(n);save(n)}])
+ if(from>=0&&favorites.length>1)actions.push(['Mover',()=>show('Mover para a posição',favorites.map((id,i)=>[
+  (i+1)+' · '+apps[id][0],()=>{favorites.splice(from,1);favorites.splice(i,0,n);save(n)}
+ ]))])
+ const choices=from<0?favorites:apps.map((_,i)=>i).filter(i=>!favorites.includes(i))
+ if(choices.length)actions.push(['Trocar favorito',()=>show(from<0?'Substituir qual favorito?':'Trocar por',choices.map((id,i)=>[
+  apps[id][0],()=>{const next=from<0?n:id;favorites[from<0?i:from]=next;save(next)}
+ ]))])
+ if(from>=0)actions.push(['Remover dos favoritos',()=>{favorites.splice(from,1);save(n)}])
+ show(apps[n][0],actions)
+}
+function card(n,group){
+ let [name,mark,bg,fg='fff']=apps[n]
+ return '<button id="'+group+n+'" onclick="choose('+n+')"><i style="--bg:#'+bg+';--fg:#'+fg+'">'+mark+'</i>'+(editing&&favorites.includes(n)?'★ ':'')+name+'</button>'
+}
+function choose(n){
+ if(!editing)return demo(apps[n][0])
+ if(favorites.includes(n))favorites=favorites.filter(v=>v!==n)
+ else if(favorites.length<5)favorites.push(n)
+ else return notice('Remova um favorito primeiro')
+ try{localStorage.brisaFav=JSON.stringify(favorites)}catch{notice('Alteração válida só nesta sessão')}
+ render('#app'+n)
+}
+function render(target){
+ document.body.classList.toggle('advanced',advanced)
+ $('#mode').textContent=advanced?'Voltar ao Simples':'Ativar Avançado'
+ $('footer').innerHTML=advanced&&!editing?'<kbd>↑</kbd>Acesso rápido <kbd>↓</kbd>Apps e Play Store <kbd>Segure Enter</kbd>Organizar <kbd>Esc</kbd>Voltar <small>Prévia para PC</small>':footer
+ let html='<h2>Favoritos</h2><section id="favorites">'+favorites.map(n=>card(n,'fav')).join('')+
+ '<button id="edit">'+(editing?'Concluir':'+ Editar')+'</button></section><h2>'+
+ (editing?'Enter para adicionar ou remover · '+favorites.length+' de 5':'Todos os aplicativos')+'</h2>'
+ const all=apps.map((_,n)=>card(n,'app'))
+ if(advanced&&!editing)all.unshift('<button id="store" onclick="demo(\'Play Store\')"><i style="--bg:#ecfffa;--fg:#138973">▷</i>Play Store</button>')
+ for(let n=0;n<all.length;n+=6)html+='<section>'+all.slice(n,n+6).join('')+'</section>'
+ $('main').innerHTML=html
+ $('#edit').onclick=()=>{editing=!editing;render(editing?'#app0':null)}
+ $(target||'#favorites button').focus()
+}
+function cancelPress(){if(press)clearTimeout(press.timer);press=null}
+window.onblur=cancelPress
+document.onkeyup=e=>{
+ if(e.key==='Enter'&&press){
+  const {button,held}=press
+  cancelPress()
+  if(!held&&button===document.activeElement)button.click()
+ }
+}
+document.onkeydown=e=>{
+ if(e.key==='Enter'&&e.repeat){e.preventDefault();return}
+ if(e.key!=='Enter')cancelPress()
+ const active=document.activeElement
+ if(advanced&&!editing&&e.key==='Enter'&&/^(app|fav)\d+$/.test(active.id)){
+  e.preventDefault()
+  press={button:active,timer:setTimeout(()=>{
+   press.held=true
+   if(document.activeElement===active)options(Number(active.id.slice(3)))
+  },550)}
+  return
+ }
+ if(welcome.open||menu.open||panel.open){
+  if(e.key.startsWith('Arrow')){
+   e.preventDefault()
+   const buttons=[...(welcome.open?welcome:menu.open?menu:panel).querySelectorAll('button')]
+   buttons[buttons.indexOf(document.activeElement)+(['ArrowUp','ArrowLeft'].includes(e.key)?-1:1)]?.focus()
+  }
+  return
+ }
+ if(e.key==='Escape'){editing=false;notice('');render();return}
+ if(!e.key.startsWith('Arrow'))return
+ e.preventDefault()
+ let rows=[...document.querySelectorAll('header,section')].map(el=>[...el.querySelectorAll('button')])
+ let r=rows.findIndex(a=>a.includes(document.activeElement))
+ if(r<0)return render()
+ let c=rows[r].indexOf(document.activeElement)
+ if(advanced&&!editing&&r===1&&e.key==='ArrowUp')return quick()
+ let next=rows[r+(e.key==='ArrowUp'?-1:e.key==='ArrowDown'?1:0)]
+ if(!next)return
+ if(next!==rows[r])c=r===0?favorites.length:Math.min(c,next.length-1)
+ else c+=e.key==='ArrowLeft'?-1:1
+ next[c]?.focus()
+}
+render()
+let seen=false
+try{seen=localStorage.brisaWelcome==='seen'}catch{}
+if(!seen)greet()
+</script></html>
