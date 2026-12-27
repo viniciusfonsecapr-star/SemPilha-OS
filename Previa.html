@@ -37,8 +37,23 @@ button{background:linear-gradient(#293132,#202628);box-shadow:inset 0 1px #fffff
 button:focus{background:#193c29;box-shadow:0 0 1.4vw #73ff8d40,inset 0 0 1vw #90ff9618}
 #favorites button{border-radius:1.6vw}
 h2{letter-spacing:-.045vw}
+header{gap:.72vw}
+header img{width:4.9vw;margin-right:.65vw}
+strong{font-weight:750;font-size:1.92vw}
+header button{display:inline-flex;align-items:center;gap:.5vw;font-size:1.33vw;padding:.95vw .84vw}
+header button::before{content:"";width:1.7vw;height:1.7vw;background-size:contain}
+header button:nth-of-type(1)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%239effaa' stroke-width='1.9' stroke-linejoin='round' stroke-linecap='round' d='M9 4H21V20H9 M2 12H15 M10 7L15 12L10 17'/%3E%3C/svg%3E")}
+header button:nth-of-type(2)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%239effaa' stroke-width='1.9' stroke-linejoin='round' stroke-linecap='round' d='M5 3L21 12L5 21Z M5 3L15 15 M5 21L15 9'/%3E%3C/svg%3E")}
+header button:nth-of-type(3)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%239effaa' stroke-width='1.9' stroke-linejoin='round' stroke-linecap='round' d='M10 2H14L15 5L17 6L20 5L22 9L20 11V13L22 15L20 19L17 18L15 19L14 22H10L9 19L7 18L4 19L2 15L4 13V11L2 9L4 5L7 6L9 5Z M15.5 12A3.5 3.5 0 1 1 8.5 12A3.5 3.5 0 1 1 15.5 12Z'/%3E%3C/svg%3E")}
+header button:nth-of-type(4)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%239effaa' stroke-width='1.9' stroke-linejoin='round' stroke-linecap='round' d='M2 8L12 3L22 8L12 13Z M2 12L12 17L22 12 M2 16L12 21L22 16'/%3E%3C/svg%3E")}
+header button:nth-of-type(5)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%239effaa' stroke-width='1.9' stroke-linejoin='round' stroke-linecap='round' d='M12 3Q13 11 21 12Q13 13 12 21Q11 13 3 12Q11 11 12 3Z M19 2V6M17 4H21'/%3E%3C/svg%3E")}
+@media(prefers-reduced-motion:no-preference){
+ button{transition:transform 115ms ease-out,box-shadow 115ms ease-out}
+ button:focus{transform:scale(1.027)}
+ button:active,button.pressed{transform:scale(.96);transition-duration:55ms}
+}
 </style>
-<header><img src="res/drawable/icon.png" alt=""><strong>SemPilha OS</strong><button id="inputs">Entradas</button><button>Play Store</button><button>Configurações</button><button id="mode">Ativar Avançado</button><button id="intro">Boas-vindas</button><time></time></header>
+<header><img src="docs/simbolo.svg" alt=""><strong>SemPilha OS</strong><button id="inputs">Entradas</button><button>Play Store</button><button>Configurações</button><button id="mode">Ativar Avançado</button><button id="intro">Boas-vindas</button><time></time></header>
 <main></main>
 <footer><kbd>← ↑ ↓ →</kbd>Navegar <kbd>Enter</kbd>Selecionar <kbd>Esc</kbd>Voltar <small>Prévia para PC</small></footer>
 <dialog aria-labelledby="hdmi"><h2 id="hdmi">Entradas HDMI</h2>
@@ -154,7 +169,7 @@ function render(target){
  $('#edit').onclick=()=>{editing=!editing;render(editing?'#app0':null)}
  $(target||'#favorites button').focus()
 }
-function cancelPress(){if(press)clearTimeout(press.timer);press=null}
+function cancelPress(){press?.button.classList.remove("pressed");if(press)clearTimeout(press.timer);press=null}
 window.onblur=cancelPress
 document.onkeyup=e=>{
  if(e.key==='Enter'&&press){
@@ -169,7 +184,7 @@ document.onkeydown=e=>{
  const active=document.activeElement
  if(advanced&&!editing&&e.key==='Enter'&&/^(app|fav)\d+$/.test(active.id)){
   e.preventDefault()
-  press={button:active,timer:setTimeout(()=>{
+  active.classList.add("pressed");press={button:active,timer:setTimeout(()=>{
    press.held=true
    if(document.activeElement===active)options(Number(active.id.slice(3)))
   },550)}

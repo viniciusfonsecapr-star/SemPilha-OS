@@ -1,6 +1,8 @@
-# SemPilha OS 0.5
+# SemPilha OS 0.6
 
 Launcher para Android TV e Google TV com navegação pelo controle, favoritos e atalhos para entradas da TV. Sem anúncios, acesso próprio à internet ou instalação automática. Mantém o Android e o launcher de fábrica.
+
+[Símbolo vetorial](docs/simbolo.svg) · [Marca horizontal transparente](docs/marca.png)
 
 ![Modo Simples com foco verde](docs/inicio.jpg)
 

@@ -23,6 +23,16 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
  await keys('Enter')
  assert.equal(await p.locator('#result').innerText(),'Simulação · Ficha do Downloader by AFTVnews')
  await keys('Escape Escape')
+ assert.equal(await p.locator('header button').evaluateAll(bs=>bs.filter(b=>getComputedStyle(b,'::before').backgroundImage!=='none').length),5)
+ for(const width of [960,1280,1920]){
+  await p.setViewportSize({width,height:width*9/16})
+  assert.ok(await p.evaluate(()=>document.querySelector('time').getBoundingClientRect().right<=innerWidth && document.documentElement.scrollWidth<=innerWidth))
+ }
+ await p.setViewportSize({width:1280,height:720})
+ await p.emulateMedia({reducedMotion:'reduce'})
+ assert.equal(await p.locator('#fav3').evaluate(b=>getComputedStyle(b).transform),'none')
+ await p.emulateMedia({reducedMotion:'no-preference'})
+ await p.locator('#fav3').evaluate(b=>Promise.all(b.getAnimations().map(a=>a.finished)))
  await p.screenshot({path:__dirname+'/build/preview.jpg'})
  async function keys(s){for(const k of s.split(' '))await p.keyboard.press(k)}
  const focus=()=>p.evaluate(()=>document.activeElement.id)

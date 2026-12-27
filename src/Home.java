@@ -168,6 +168,8 @@ public class Home extends Activity {
     }
     void action(View v, View.OnClickListener click){
         v.setFocusable(true);
+        int motion=getResources().getIdentifier("feedback","animator",getPackageName());
+        v.setStateListAnimator(android.animation.AnimatorInflater.loadStateListAnimator(this,motion));
         v.setOnClickListener(click);
         style(v,false);
         v.setOnFocusChangeListener((a,f)->style(a,f));
@@ -206,12 +208,16 @@ public class Home extends Activity {
             .setMessage("Para trocar a fonte manualmente, pressione Source ou Input no controle da TV. Escolha a entrada HDMI com as setas e confirme com OK.")
             .setPositiveButton("Voltar",null).show();
     }
-    void shortcut(LinearLayout bar,String title,View.OnClickListener click){
-        TextView v=label(title,18);
+    void shortcut(LinearLayout bar,String symbol,String title,View.OnClickListener click){
+        TextView v=label(title,17);
+        Drawable glyph=getDrawable(getResources().getIdentifier(symbol,"drawable",getPackageName()));
+        glyph.setBounds(0,0,px(22),px(22));
+        v.setCompoundDrawables(glyph,null,null,null);
+        v.setCompoundDrawablePadding(px(6));
         action(v,click);
-        v.setPadding(px(15),px(12),px(15),px(12));
+        v.setPadding(px(10),px(12),px(10),px(12));
         bar.addView(v);
-        bar.addView(new Space(this),px(16),1);
+        bar.addView(new Space(this),px(9),1);
     }
     public void onCreate(Bundle state){
         super.onCreate(state);
@@ -226,15 +232,15 @@ public class Home extends Activity {
         ImageView mark=new ImageView(this);
         mark.setImageDrawable(getApplicationInfo().loadIcon(getPackageManager()));
         bar.addView(mark,px(56),px(56));
-        TextView name=label(" SemPilha OS",26);
+        TextView name=label(" SemPilha OS",24);
         name.setTypeface(Typeface.DEFAULT_BOLD);
         bar.addView(name,new LinearLayout.LayoutParams(0,-2,1));
-        shortcut(bar,"Entradas",v->inputs());
-        shortcut(bar,"Play Store",v->store());
-        shortcut(bar,"Configurações",v->open(new Intent(Settings.ACTION_SETTINGS)));
-        shortcut(bar,"Ativar Avançado",v->switchMode());
+        shortcut(bar,"inputs","Entradas",v->inputs());
+        shortcut(bar,"store","Play Store",v->store());
+        shortcut(bar,"settings","Configurações",v->open(new Intent(Settings.ACTION_SETTINGS)));
+        shortcut(bar,"mode","Ativar Avançado",v->switchMode());
         mode=(TextView)bar.getChildAt(bar.getChildCount()-2);
-        shortcut(bar,"Boas-vindas",v->welcome());
+        shortcut(bar,"intro","Boas-vindas",v->welcome());
         TextClock clock=new TextClock(this);
         clock.setFormat12Hour("HH:mm");
         clock.setFormat24Hour("HH:mm");
