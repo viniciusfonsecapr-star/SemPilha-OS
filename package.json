@@ -1,0 +1,10 @@
+{
+  "name": "100-plos",
+  "private": true,
+  "scripts": {
+    "test": "node teste.cjs && node site-test.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  }
+}

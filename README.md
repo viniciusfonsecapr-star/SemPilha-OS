@@ -1,174 +1,98 @@
-# SemPilha OS 0.9
+# 100 PLOS · SemPilha OS
 
-## Aplicativos na primeira abertura
+![SemPilha OS na TV, com o controle e a fileira de favoritos](docs/banner.png)
 
-Netflix, Prime Video, YouTube e Downloader têm atalhos iniciais. O launcher abre o app de TV instalado quando reconhece o pacote. Caso contrário, o atalho mostra **Ver na loja** e solicita a ficha na Google Play. A instalação depende de confirmação, disponibilidade na região e compatibilidade da TV. As quatro aplicações são separadas do APK do launcher.
+**[Baixar o APK de teste](https://github.com/viniciusfonsecapr-star/100-PLOS/releases/download/v0.9/tv.apk)** · [Experimentar no navegador](https://viniciusfonsecapr-star.github.io/100-PLOS/Previa.html) · [Conhecer o projeto](https://viniciusfonsecapr-star.github.io/100-PLOS/) · [Relatar um problema](https://github.com/viniciusfonsecapr-star/100-PLOS/issues)
 
-Ao personalizar favoritos, as escolhas salvas têm prioridade. As sugestões ausentes ficam abaixo da grade em **Na Play Store**. O launcher não solicita permissão para instalar pacotes. A prévia simula os três serviços de vídeo instalados e o Downloader ausente.
+**100 PLOS** é o projeto do **SemPilha OS**, um launcher em português para quem quer ligar a TV e encontrar seus aplicativos sem percorrer fileiras de recomendações. Você já sabe usar o básico se conhece as setas, o OK e o botão Voltar.
 
+O launcher usa os aplicativos instalados na TV. O Android, a Play Store e a tela de fábrica continuam disponíveis. Não há anúncios, vídeos de fundo nem permissão de internet no launcher. Os apps externos têm requisitos próprios.
 
-- O rodapé descreve a ação do item em foco.
-- Use **Aa** na barra superior ou o painel do modo Avançado para alternar entre texto normal e grande. A grade passa de seis para cinco colunas. O tamanho dos títulos, dos nomes dos aplicativos e da dica fica salvo.
-- **Último app** mostra o aplicativo mais recente aberto pela grade ou pelos favoritos. Se já for favorito, o cartão recebe a indicação sem mudar de posição. Caso contrário, o atalho aparece após Editar, sem consumir uma vaga. O launcher guarda somente o identificador mais recente no aparelho e limpa a referência se o app deixar de aparecer. O atalho abre o aplicativo, sem garantia de retomar o conteúdo.
+## Escolha uma forma de navegar
 
-Launcher para Android TV e Google TV com navegação pelo controle, favoritos e atalhos para entradas da TV. Sem anúncios, acesso próprio à internet ou instalação automática. Mantém o Android e o launcher de fábrica.
+As imagens abaixo vêm da prévia interativa com dados de demonstração. Os ícones e as entradas reais dependem da TV.
 
-[Símbolo vetorial](docs/simbolo.svg) · [Marca horizontal transparente](docs/marca.png)
+| Simples · o modo inicial | Avançado · mais atalhos |
+| --- | --- |
+| ![Tela simples](docs/inicio.jpg) | ![Barra de favoritos do modo avançado](docs/avancado.jpg) |
+| Abra **Editar** para escolher até cinco favoritos. A dica no rodapé acompanha o foco. | Segure **OK** para mover, trocar ou remover um favorito. O app continua instalado. |
+| **Letras maiores** | **Acesso rápido** |
+| ![Grade com cinco colunas](docs/grande.jpg) | ![Painel com rede, som e entradas](docs/painel.jpg) |
+| O botão **Aa** aumenta os títulos, nomes e dicas. A grade passa de seis para cinco colunas. | No Avançado, pressione **↑** nos favoritos para abrir o painel. **↓** leva à grade e à Play Store. |
 
-![Modo Simples com foco verde](docs/inicio.jpg)
+O modo, o tamanho do texto e a ordem dos favoritos ficam salvos no aparelho. O cartão **Último app** usa apenas o identificador do aplicativo mais recente aberto pela grade ou pelos favoritos. Se ele já for favorito, recebe uma indicação no próprio cartão.
 
-[Ver modo Avançado](docs/avancado.jpg) · [Prévia local](Previa.html)
+## Instale na TV
 
-Para experimentar no computador, baixe o projeto completo e abra Previa.html no navegador. Use setas, Enter e Esc. As imagens mostram a simulação, com aplicativos ilustrativos.
+**Versão 0.9 para testes** · Android TV ou Google TV com Android 6 ou superior. Não funciona em Roku TV, webOS ou Tizen. A marca da TV, por si só, não determina o sistema.
 
-O nome mudou na versão 0.5. Mantivemos o identificador interno e as preferências para permitir atualizações com o mesmo certificado. Uma compilação em outro computador gera uma assinatura de teste diferente.
+1. Baixe [tv.apk na publicação oficial do projeto](https://github.com/viniciusfonsecapr-star/100-PLOS/releases/tag/v0.9). Pelo celular, salve o arquivo e transfira para a TV. Você também pode usar um pendrive compatível com o aparelho.
+2. Abra o arquivo **na TV**. Se o Android pedir, autorize apenas o aplicativo usado para abrir o APK e revogue a permissão depois da instalação.
+3. Escolha **Abrir**. Teste primeiro como aplicativo, com a tela de fábrica habilitada. Se preferir, pule as boas-vindas. O botão **Boas-vindas** permite voltar a elas.
+4. Use **OK** para abrir, **Voltar** para retornar e **Home** para testar a tela inicial. Alguns fabricantes reservam Home para o launcher original. Não desative componentes do sistema.
+5. Para remover, restaure a tela original se necessário e escolha **Configurações → Aplicações → SemPilha OS → Desinstalar**. Isso apaga as preferências locais.
 
-## Boas-vindas opcionais
+<details>
+<summary>Como verificar o arquivo baixado</summary>
 
-Se ainda não viu as boas-vindas,
-use Pular ou Voltar para ir ao início. A tela não reaparece automaticamente
-enquanto os dados locais forem mantidos. Reabra por Boas-vindas na barra
-superior ou no Acesso rápido do Avançado. O modo e os favoritos são
-independentes dessa escolha.
+O APK de desenvolvimento tem 54.201 bytes. SHA-256 da versão 0.9 publicada:
 
-Escolha um item por vez com OK. Netflix e Prime Video usam buscas por nome
-para permitir variantes compatíveis com a TV. Play to Peer e Haze Pro
-também são pesquisas literais, sem identificação oficial confirmada.
-A grafia de Haze Pro foi inferida. Confira o desenvolvedor e a compatibilidade.
-O atalho laranja abre a [ficha do Downloader by AFTVnews](https://play.google.com/store/apps/details?id=com.esaba.downloader).
-Nenhum item inicia instalação ou download. A loja pode exigir conta e
-conexão e pode não oferecer a ficha ou a busca em determinada TV.
-Volte da loja para escolher outro item.
+```text
+ECCA6F8393599DEE5E071F8916F009F8BC8D935F885897C69FBE9164E7F86D35
+```
 
-Na prévia offline, Enter simula cada ação. O teste verifica os cinco itens,
-o endereço do Downloader, Pular, recarga e reabertura nos dois modos.
-A captura fica em build/boas-vindas.jpg.
+No PowerShell, execute `Get-FileHash .\tv.apk -Algorithm SHA256` na pasta do download. Compare o resultado antes de instalar.
 
-## Modos e controle
+</details>
 
-O Simples é o padrão, inclusive na atualização da 0.2. Suba até a barra
-superior e escolha **Ativar Avançado**. A escolha fica salva separadamente
-da lista de favoritos. No Avançado, suba a partir dos favoritos e escolha
-**Voltar ao Simples** no painel. Também há um botão no cabeçalho.
+## O que depende do aparelho
 
-| Ação | Simples | Avançado |
-| --- | --- | --- |
-| OK curto em um app | Abrir | Abrir |
-| Organizar | + Editar | + Editar ou segurar OK sobre um app |
-| Cima nos favoritos | Barra superior | Painel com HDMI, Rede, Som, Configurações e troca de modo |
-| Baixo nos favoritos | Grade de apps | Grade com Play Store na primeira posição |
-| Barra de favoritos | Fundo liso | Degradê e borda estáticos, sem desfoque contínuo |
+| Primeira abertura | Entradas HDMI |
+| --- | --- |
+| ![Boas-vindas opcionais](docs/boas-vindas.jpg) | ![Exemplo de entradas da TV](docs/entradas.jpg) |
+| Netflix, Prime Video, YouTube e Downloader abrem quando reconhecidos. **Ver na loja** consulta a ficha oficial. Nenhum deles vem embutido. | A TV decide se expõe as portas e permite trocar a fonte. Se o pedido não funcionar, use **Source** ou **Input** no controle. |
 
-No Avançado, fora da edição, segure OK (Enter por 550 ms na prévia).
-Escolha Mover e a posição de destino, Trocar favorito e o substituto,
-ou Remover dos favoritos. Na grade também é possível adicionar ou trocar.
-As opções dependem das vagas e dos apps disponíveis. Nenhuma desinstala.
-Voltar ou Esc cancela o diálogo atual. Os dois modos compartilham a
-mesma ordem em cada ambiente. A prévia e o Android têm dados independentes.
+A grade lista uma atividade de TV por pacote compatível com `LEANBACK_LAUNCHER`. Apps exclusivos de celular podem não aparecer. As pesquisas de Play to Peer e Haze Pro são sugestões por nome, sem identificação confirmada. Confira o desenvolvedor antes de instalar.
 
-Rede tenta abrir os ajustes Wi-Fi. Som tenta abrir os ajustes de áudio.
-Se o atalho falhar, o app tenta os ajustes gerais e avisa se indisponíveis.
-O launcher não lê o estado da rede nem altera volume, conexões ou sinal.
-A Play Store depende dos serviços instalados. Não há API privada de marca.
+**Validação até aqui.** A instalação, a abertura e o acesso aos aplicativos foram observados em uma TV com Android 9. Nela, Home voltou à tela de fábrica. A troca HDMI, o toque longo em diferentes controles e o desempenho em outras marcas ainda precisam de testes. Não há garantia de ganho de velocidade.
 
+## Para desenvolver
 
-Launcher nativo em Java para Android TV a partir do Android 6 (API 23).
-O pacote br.local.brisatv não pede permissões, não acessa a rede e não
-altera configurações. Aplicativos externos continuam com seus próprios
-requisitos de rede, conta e assinatura.
+| Caminho | Conteúdo |
+| --- | --- |
+| [src/Home.java](src/Home.java) e [AndroidManifest.xml](AndroidManifest.xml) | Launcher nativo, navegação, preferências e integrações do Android |
+| [res](res) | Ícone, banner de TV, símbolos e animações de foco |
+| [Previa.html](Previa.html) | Demonstração interativa local com setas, Enter e Esc |
+| [index.html](index.html) e [site.css](site.css) | Página pública responsiva |
+| [docs](docs) | [Símbolo SVG](docs/simbolo.svg), [marca PNG](docs/marca.png), [banner](docs/banner.png) e capturas |
+| [build.ps1](build.ps1) | Compilação e assinatura de desenvolvimento em Windows |
+| [teste.cjs](teste.cjs) e [site-test.cjs](site-test.cjs) | Testes da prévia e da página, com geração do banner |
 
-## Experimente no PC
+### Prévia e testes
 
-Abra Previa.html com dois cliques, mantendo res ao lado. Use as setas,
-Enter e Esc. Os apps e ícones são ilustrativos. Abrir mostra uma mensagem.
-A seleção é salva no navegador quando o armazenamento local está disponível.
-Para repetir o teste automatizado com Node, Playwright e Edge já instalados,
-execute `node teste.cjs` nesta pasta. A captura fica em build/preview.jpg.
+Baixe o [projeto completo em ZIP](https://github.com/viniciusfonsecapr-star/100-PLOS/archive/refs/heads/main.zip), extraia e abra `index.html`. A prévia usa armazenamento local e simula a abertura de aplicativos. Para executar os testes, use Node.js, npm e Microsoft Edge instalados.
 
-## Controle remoto
+```sh
+npm ci
+npm test
+```
 
-- Setas navegam. OK abre o item. Suba para acessar Entradas, Play Store e Configurações.
-- Em + Editar, use OK nos aplicativos para incluir ou retirar. A estrela
-  identifica os escolhidos. Até cinco, em ordem de inclusão. Remover e
-  incluir de novo leva o app ao fim. Concluir ou Voltar termina a edição.
-- Voltar retorna ao início e, se aberto como app, outro Voltar sai.
-- Na primeira configuração, Netflix, Prime Video, YouTube e Downloader entram se
-  detectados pelos identificadores de TV conhecidos. Variantes podem ser
-  adicionadas manualmente. As preferências ficam no próprio aparelho.
-- A grade usa nomes e ícones instalados e uma entrada por pacote com
-  atividade de TV LEANBACK_LAUNCHER. Atualiza ao retornar ao launcher.
-  Apps exclusivos de celular ou ocultos pelo sistema podem ficar de fora.
+Os testes cobrem favoritos, reabertura, modos de navegação, HDMI simulado, toque longo, texto grande e galeria em cinco larguras. As capturas são geradas em `build/`. O teste da página também gera `docs/banner.png`.
 
-## Entradas e ajustes da TV
+### Compilar o APK
 
-Na fileira superior, abra Entradas com OK. Use as setas para escolher
-uma porta HDMI e confirme com OK. Voltar fecha a lista. No PC, use
-seta para cima a partir do primeiro favorito, Enter e Esc. As três portas
-da prévia são fictícias. A captura do seletor fica em build/entradas.jpg.
+Ambiente testado com PowerShell 7, JDK 25 no PATH, Android SDK Platform 34 e Build Tools 34.0.0 no Windows. Com o SDK configurado:
 
-No Android, TvInputManager consulta as fontes HDMI expostas pelo sistema.
-O app solicita a abertura por ACTION_VIEW com a URI de passagem do
-TvContract. O fabricante pode omitir entradas, bloquear ou ignorar o
-pedido. A abertura de uma atividade não confirma a troca de sinal.
-Se necessário, pressione Source ou Input no controle físico da TV,
-selecione HDMI e confirme com OK. A ajuda aparece caso a consulta não
-retorne portas ou não exista um aplicativo autorizado para abrir a fonte.
+```powershell
+./build.ps1 -Sdk $env:ANDROID_HOME
+```
 
-Configurações abre os ajustes do sistema. Imagem, som e rede dependem
-dos menus disponíveis no aparelho. Nenhum privilégio adicional é usado.
+Também é possível indicar só a pasta das ferramentas com `-Tools`. Nesse caso, sem a plataforma local, o script usa curl e tar para baixar e verificar o arquivo do Google. O resultado é `SemPilhaOS-debug.apk`. A compilação não instala nada na TV.
 
-## Compatibilidade
+Mantenha a chave e a senha geradas em `build/` fora do Git. Uma compilação com outro certificado não atualiza a instalação original. O identificador interno do aplicativo foi preservado para manter a compatibilidade.
 
-SemPilhaOS-debug.apk é uma versão de desenvolvimento com chave local de teste.
-O manifesto oferece abertura como aplicativo e como HOME. Só o sistema
-decide se permite escolher outra tela inicial. Se não oferecer essa opção,
-use como app. Mantenha o launcher original habilitado. Não há suporte
-a Roku TV ou sistemas sem Android. A loja precisa estar presente e habilitada.
+## Colabore com um teste
 
-A assinatura e o manifesto foram conferidos no computador. A prévia HTML
-é independente do APK. Não houve execução em Android ou emulador.
-Ainda falta validar foco, retorno dos apps, desempenho e seleção de HOME
-no modelo real com autorização do proprietário.
+Ao [abrir uma issue](https://github.com/viniciusfonsecapr-star/100-PLOS/issues/new), informe modelo, versão do Android, tipo de controle, passos e resultado esperado. Oculte contas, endereços de rede, números de série e códigos de pareamento.
 
-## Testes comparativos
-
-O teste em Edge usa um perfil temporário. Verifica início no Simples,
-edição, recarga, abertura simulada de apps e HDMI, passagem ao Avançado,
-persistência, painel, Play Store, toque curto, pressão longa, mover,
-trocar, remover, adicionar e retorno ao Simples com a ordem preservada.
-As capturas ficam em build/preview.jpg, entradas.jpg, avancado.jpg e painel.jpg.
-Em uma cópia nova, instale Playwright localmente com
-`npm install --no-save --package-lock=false playwright` se necessário.
-
-Para comparar em aparelhos autorizados, anote marca, modelo, versão do
-Android TV ou Google TV e controle. Repita o mesmo roteiro nos dois modos
-após reiniciar, incluindo lista vazia e cinco favoritos. Compare tempo
-até o primeiro foco, resposta a dez toques direcionais e consumo de memória.
-Confira se segurar OK abre apenas o menu, se Voltar restaura o foco e se
-os atalhos abrem as telas corretas. Registre falhas e opções ausentes.
-Não há medições de desempenho nem garantia de suporte por marca.
-
-## Compilação no PowerShell 7
-
-Build portátil para Windows. Com Android SDK local contendo platforms/android-34
-e build-tools/34.0.0, use `./build.ps1 -Sdk "D:\Android\Sdk"` ou ANDROID_HOME.
-Assim o build pode rodar offline. O parâmetro -Tools permite indicar apenas
-a pasta de ferramentas. Sem a plataforma, o script usa o cache ou baixa
-o ZIP oficial e compara seu SHA-256 com o arquivo testado antes de extrair.
-
-
-Execute `./build.ps1` com JDK 25 no PATH, tar, curl e Android Build Tools
-34 em ~/android-tools/build-tools/android-14 ou passe -Tools com o caminho
-absoluto das ferramentas. O script usa aapt2, javac, D8, zipalign e apksigner e verifica o APK.
-A pasta build contém o cache e a chave descartável debug.jks. Preserve
-essa chave para atualizar o mesmo APK de teste. Não use em produção.
-O processo não usa adb nem instala o app.
-
-## Antes de compartilhar
-
-Mantenha apenas os fontes, recursos próprios em res, manifesto, scripts,
-prévia, README e .gitignore. Revise o conteúdo preparado para commit.
-O .gitignore exclui arquivos locais, chaves e artefatos, mas não remove
-arquivos já rastreados nem oculta caminhos escritos dentro dos fontes.
-O build novo gera uma senha local em build/local-signing.txt. Mantenha a pasta build privada. A chave é apenas para testes.
-Nenhuma licença foi definida.
+O código está disponível para consulta pública. O autor ainda não definiu uma licença de redistribuição.

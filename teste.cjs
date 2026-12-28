@@ -1,4 +1,5 @@
 const {chromium}=require('playwright'),assert=require('node:assert/strict')
+require('node:fs').mkdirSync(__dirname+'/build',{recursive:true})
 ;(async()=>{
  const b=await chromium.launch({channel:'msedge'})
  try{
