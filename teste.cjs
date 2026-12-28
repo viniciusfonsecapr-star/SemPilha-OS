@@ -26,7 +26,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
  assert.equal(await p.locator('header button').evaluateAll(bs=>bs.filter(b=>getComputedStyle(b,'::before').backgroundImage!=='none').length),5)
  for(const width of [960,1280,1920]){
   await p.setViewportSize({width,height:width*9/16})
-  assert.ok(await p.evaluate(()=>document.querySelector('time').getBoundingClientRect().right<=innerWidth && document.documentElement.scrollWidth<=innerWidth))
+  assert.ok(await p.evaluate(()=>document.querySelector('time').getBoundingClientRect().right+8<=document.querySelector('#inputs').getBoundingClientRect().left && document.querySelector('strong').getBoundingClientRect().right<document.querySelector('time').getBoundingClientRect().left && document.documentElement.scrollWidth<=innerWidth))
  }
  await p.setViewportSize({width:1280,height:720})
  await p.emulateMedia({reducedMotion:'reduce'})
