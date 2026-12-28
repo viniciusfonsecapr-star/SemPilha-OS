@@ -1,4 +1,11 @@
-# SemPilha OS 0.8
+# SemPilha OS 0.9
+
+## Aplicativos na primeira abertura
+
+Netflix, Prime Video, YouTube e Downloader têm atalhos iniciais. O launcher abre o app de TV instalado quando reconhece o pacote. Caso contrário, o atalho mostra **Ver na loja** e solicita a ficha na Google Play. A instalação depende de confirmação, disponibilidade na região e compatibilidade da TV. As quatro aplicações são separadas do APK do launcher.
+
+Ao personalizar favoritos, as escolhas salvas têm prioridade. As sugestões ausentes ficam abaixo da grade em **Na Play Store**. O launcher não solicita permissão para instalar pacotes. A prévia simula os três serviços de vídeo instalados e o Downloader ausente.
+
 
 - O rodapé descreve a ação do item em foco.
 - Use **Aa** na barra superior ou o painel do modo Avançado para alternar entre texto normal e grande. A grade passa de seis para cinco colunas. O tamanho dos títulos, dos nomes dos aplicativos e da dica fica salvo.
@@ -85,7 +92,7 @@ execute `node teste.cjs` nesta pasta. A captura fica em build/preview.jpg.
   identifica os escolhidos. Até cinco, em ordem de inclusão. Remover e
   incluir de novo leva o app ao fim. Concluir ou Voltar termina a edição.
 - Voltar retorna ao início e, se aberto como app, outro Voltar sai.
-- Na primeira configuração, Netflix, Prime Video e YouTube entram se
+- Na primeira configuração, Netflix, Prime Video, YouTube e Downloader entram se
   detectados pelos identificadores de TV conhecidos. Variantes podem ser
   adicionadas manualmente. As preferências ficam no próprio aparelho.
 - A grade usa nomes e ícones instalados e uma entrada por pacote com

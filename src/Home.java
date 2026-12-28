@@ -40,6 +40,13 @@ public class Home extends Activity {
     }
     static final String STORE="@store";
 
+    static final List<String> standard=Arrays.asList("com.netflix.ninja","com.amazon.amazonvideo.livingroom","com.google.android.youtube.tv","com.esaba.downloader");
+    static final String[] names={"Netflix","Prime Video","YouTube","Downloader"};
+    void listing(String pkg){
+        if(!standard.contains(pkg))return;
+        open(new Intent(Intent.ACTION_VIEW,android.net.Uri.parse("https://play.google.com/store/apps/details?id="+pkg))
+            .setPackage("com.android.vending"));
+    }
     void switchMode(){
         advanced=!advanced;
         prefs.edit().putBoolean("advanced",advanced).apply();
@@ -321,7 +328,7 @@ public class Home extends Activity {
         last=prefs.getString("last","");
         if(!apps.containsKey(last)){last="";prefs.edit().remove("last").apply();}
         fav.clear();
-        String defaults="com.netflix.ninja,com.amazon.amazonvideo.livingroom,com.google.android.youtube.tv";
+        String defaults=android.text.TextUtils.join(",",standard);
         for(String p:prefs.getString("favorites",defaults).split(","))
             if(apps.containsKey(p))fav.add(p);
         draw();
@@ -348,6 +355,23 @@ public class Home extends Activity {
             card.setContentDescription(headerHint("store"));
             action(card,v->store());
             card.setTag("grid"+STORE);
+            return card;
+        }
+        if(standard.contains(p)&&!apps.containsKey(p)){
+            String name=names[standard.indexOf(p)];
+            card.addView(label(name,large?23:20));
+            TextView link=label("Ver na loja",large?19:16);
+            link.setTextColor(0xff92ff9c);
+            card.addView(link);
+            card.setContentDescription("Ver "+name+" na Play Store e conferir disponibilidade");
+            action(card,v->listing(p));
+            card.setTag("fav"+p);
+            if(first==null)first=card;
+            if(advanced&&top)card.setOnKeyListener((v,key,event)->{
+                if(key!=KeyEvent.KEYCODE_DPAD_UP)return false;
+                if(event.getAction()==KeyEvent.ACTION_DOWN && event.getRepeatCount()==0)quick();
+                return true;
+            });
             return card;
         }
         boolean button=p==null;
@@ -420,6 +444,8 @@ public class Home extends Activity {
         first=null;
         heading("Favoritos");
         List<String> top=new ArrayList<>(fav);
+        boolean initial=!prefs.contains("favorites")&&!editing;
+        if(initial)top=new ArrayList<>(standard);
         top.add(null);
         if(!editing&&!last.isEmpty()&&!fav.contains(last))top.add(last);
         grid(top,true);
@@ -427,6 +453,14 @@ public class Home extends Activity {
         List<String> all=new ArrayList<>(apps.keySet());
         if(advanced&&!editing)all.add(0,all.remove("com.android.vending")?"com.android.vending":STORE);
         grid(all,false);
+        if(!initial&&!editing){
+            List<String> absent=new ArrayList<>(standard);
+            absent.removeAll(apps.keySet());
+            if(!absent.isEmpty()){
+                heading("Na Play Store");
+                grid(absent,false);
+            }
+        }
         if(apps.isEmpty())heading("Nenhum aplicativo de TV encontrado");
         View target=body.findViewWithTag(selected);
         if(target==null)target=editing&&!apps.isEmpty()?body.findViewWithTag("grid"+apps.keySet().iterator().next()):first;

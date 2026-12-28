@@ -58,7 +58,7 @@ header{gap:.55vw}
 header button{padding:.94vw .62vw}
 #size[aria-pressed=true]{color:#92ff9c}
 #favorites button{flex:1;max-width:14.06vw;min-width:0}
-#favorites button.recent i{width:4.6vw}
+#favorites button#listing i,#favorites button.recent i{width:4.6vw}
 .recent span{font-size:1.18vw;color:#adffb6}
 body{padding-bottom:6vw}
 footer{position:fixed;bottom:0;left:0;right:0;margin:0;padding:1.2vw 4.7vw 1.5vw;background:#101416;z-index:2;font-size:1.5vw}
@@ -131,7 +131,7 @@ $('#size').onclick=resizeText
 document.addEventListener('focusin',e=>{
  const b=e.target
  if(!b.matches('header button,main button'))return
- const tips={inputs:'Escolha a entrada HDMI do console ou da TV a cabo.',mode:'Alterne entre os modos Simples e Avançado.',intro:'Veja sugestões de apps e escolha o que buscar.',size:large?'Restaurar texto normal':'Aumentar texto e usar cinco colunas',edit:editing?'Concluir edição':'Escolha até cinco favoritos',store:'Procure aplicativos na Play Store.'}
+ const tips={listing:'Ver Downloader na Play Store e conferir disponibilidade',inputs:'Escolha a entrada HDMI do console ou da TV a cabo.',mode:'Alterne entre os modos Simples e Avançado.',intro:'Veja sugestões de apps e escolha o que buscar.',size:large?'Restaurar texto normal':'Aumentar texto e usar cinco colunas',edit:editing?'Concluir edição':'Escolha até cinco favoritos',store:'Procure aplicativos na Play Store.'}
  let tip=tips[b.id]
  if(!tip&&b.closest('header'))tip=b.textContent==='Play Store'?tips.store:'Ajuste imagem, som e rede da TV.'
  if(!tip){
@@ -202,13 +202,17 @@ function choose(n){
  try{localStorage.brisaFav=JSON.stringify(favorites)}catch{notice('Alteração válida só nesta sessão')}
  render('#app'+n)
 }
+function listingCard(){
+ return '<button id="listing" onclick="demo(\'Downloader na Play Store\')"><i style="--bg:#ff8314;--fg:#fff">↓</i>Downloader <span style="font-size:1.1vw;color:#92ff9c">Ver na loja</span></button>'
+}
 function render(target){
  document.body.classList.toggle("large",large)
  $("#size").setAttribute("aria-pressed",String(large))
  document.body.classList.toggle('advanced',advanced)
  $('#mode').textContent=advanced?'Voltar ao Simples':'Ativar Avançado'
  $('footer').innerHTML=advanced&&!editing?'<kbd>↑</kbd>Acesso rápido <kbd>↓</kbd>Apps e Play Store <kbd>Segure Enter</kbd>Organizar <kbd>Esc</kbd>Voltar <small>Prévia para PC</small>':footer
- let html='<h2>Favoritos</h2><section id="favorites">'+favorites.map(n=>card(n,'fav')).join('')+
+ let initial=!editing;try{initial=initial&&!localStorage.brisaFav}catch{}
+ let html='<h2>Favoritos</h2><section id="favorites">'+favorites.map(n=>card(n,'fav')).join('')+(initial?listingCard():'')+
  '<button id="edit">'+(editing?'Concluir':'+ Editar')+'</button>'+(!editing&&apps[last]&&!favorites.includes(last)?card(last,'fav'):'')+'</section><h2>'+
  (editing?'Enter para adicionar ou remover · '+favorites.length+' de 5':'Todos os aplicativos')+'</h2>'
  const all=apps.map((_,n)=>card(n,'app'))
