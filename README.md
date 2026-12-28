@@ -1,4 +1,4 @@
-# 100 PLOS · SemPilha OS
+# · SemPilha OS
 
 ![SemPilha OS na TV, com o controle e a fileira de favoritos](docs/banner.png)
 
