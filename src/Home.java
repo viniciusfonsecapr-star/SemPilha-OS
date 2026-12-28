@@ -20,6 +20,24 @@ public class Home extends Activity {
     float unit;
     boolean editing,home,advanced;
     TextView mode,hint;
+    boolean large;
+    String last="";
+    TextView sizeButton;
+    void resizeText(){
+        large=!large;
+        prefs.edit().putBoolean("large",large).apply();
+        selected="";
+        draw();
+    }
+    String headerHint(String key){
+        switch(key){
+            case "inputs": return "Escolha a entrada HDMI do console ou da TV a cabo.";
+            case "settings": return "Ajuste imagem, som e rede da TV.";
+            case "store": return "Procure aplicativos na Play Store.";
+            case "intro": return "Veja sugestões de apps e escolha o que buscar.";
+            default: return "Alterne entre os modos Simples e Avançado.";
+        }
+    }
     static final String STORE="@store";
 
     void switchMode(){
@@ -86,14 +104,15 @@ public class Home extends Activity {
         content.addView(item,lp);
     }
     void quick(){
-        menu("Acesso rápido",Arrays.asList("Entradas HDMI","Rede","Som","Configurações","Voltar ao Simples","Boas-vindas"),(d,i)->{
+        menu("Acesso rápido",Arrays.asList("Entradas HDMI","Rede","Som","Configurações","Voltar ao Simples","Boas-vindas",large?"Texto normal":"Texto grande"),(d,i)->{
             switch(i){
                 case 0: inputs(); break;
                 case 1: settings(Settings.ACTION_WIFI_SETTINGS); break;
                 case 2: settings(Settings.ACTION_SOUND_SETTINGS); break;
                 case 3: open(new Intent(Settings.ACTION_SETTINGS)); break;
                 case 4: switchMode(); break;
-                default: welcome();
+                case 5: welcome(); break;
+                default: resizeText();
             }
         });
     }
@@ -172,7 +191,11 @@ public class Home extends Activity {
         v.setStateListAnimator(android.animation.AnimatorInflater.loadStateListAnimator(this,motion));
         v.setOnClickListener(click);
         style(v,false);
-        v.setOnFocusChangeListener((a,f)->style(a,f));
+        v.setOnFocusChangeListener((a,f)->{
+            style(a,f);
+            if(f && hint!=null && a.getContentDescription()!=null)
+                hint.setText("OK   ·   "+a.getContentDescription());
+        });
     }
     void inputs(){
         List<String> names=new ArrayList<>();
@@ -210,6 +233,7 @@ public class Home extends Activity {
     }
     void shortcut(LinearLayout bar,String symbol,String title,View.OnClickListener click){
         TextView v=label(title,17);
+        v.setContentDescription(headerHint(symbol));
         Drawable glyph=getDrawable(getResources().getIdentifier(symbol,"drawable",getPackageName()));
         glyph.setBounds(0,0,px(22),px(22));
         v.setCompoundDrawables(glyph,null,null,null);
@@ -224,6 +248,7 @@ public class Home extends Activity {
         home=getIntent().hasCategory(Intent.CATEGORY_HOME);
         prefs=getSharedPreferences("brisa",0);
         advanced=prefs.getBoolean("advanced",false);
+        large=prefs.getBoolean("large",false);
         unit=getResources().getDisplayMetrics().widthPixels/1280f;
         LinearLayout root=row(true);
         root.setBackground(new GradientDrawable(GradientDrawable.Orientation.TL_BR,new int[]{0xff192d24,0xff101416,0xff101416}));
@@ -255,6 +280,10 @@ public class Home extends Activity {
         shortcut(bar,"mode","Ativar Avançado",v->switchMode());
         mode=(TextView)bar.getChildAt(bar.getChildCount()-2);
         shortcut(bar,"intro","Boas-vindas",v->welcome());
+        sizeButton=label("Aa",20);
+        sizeButton.setPadding(px(9),px(9),px(9),px(9));
+        action(sizeButton,v->resizeText());
+        bar.addView(sizeButton);
         root.addView(bar);
         scroll=new ScrollView(this);
         body=row(true);
@@ -266,10 +295,11 @@ public class Home extends Activity {
         setContentView(root);
     }
     void message(String s){Toast.makeText(this,s,Toast.LENGTH_SHORT).show();}
-    void open(Intent i){
-        if(i!=null)try{startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));return;}
+    boolean open(Intent i){
+        if(i!=null)try{startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));return true;}
         catch(ActivityNotFoundException|SecurityException ignored){}
         message("Indisponível nesta TV");
+        return false;
     }
     protected void onNewIntent(Intent i){
         super.onNewIntent(i);
@@ -288,6 +318,8 @@ public class Home extends Activity {
             String p=r.activityInfo.packageName;
             if(r.activityInfo.exported&&!p.equals(getPackageName()))apps.put(p,r);
         }
+        last=prefs.getString("last","");
+        if(!apps.containsKey(last)){last="";prefs.edit().remove("last").apply();}
         fav.clear();
         String defaults="com.netflix.ninja,com.amazon.amazonvideo.livingroom,com.google.android.youtube.tv";
         for(String p:prefs.getString("favorites",defaults).split(","))
@@ -296,7 +328,7 @@ public class Home extends Activity {
         if(!prefs.getBoolean("welcomeSeen",false))welcome();
     }
     void heading(String title){
-        TextView t=label(title,25);
+        TextView t=label(title,large?31:25);
         t.setPadding(0,px(26),0,px(14));
         body.addView(t);
     }
@@ -313,6 +345,7 @@ public class Home extends Activity {
         card.setGravity(Gravity.CENTER);
         if(STORE.equals(p)){
             card.addView(label("▷  Play Store",19));
+            card.setContentDescription(headerHint("store"));
             action(card,v->store());
             card.setTag("grid"+STORE);
             return card;
@@ -322,20 +355,28 @@ public class Home extends Activity {
         if(!button){
             ImageView icon=new ImageView(this);
             icon.setImageDrawable(apps.get(p).loadIcon(getPackageManager()));
-            int side=px(top?84:60);
+            boolean recent=top&&!editing&&p.equals(last);
+            if(recent)card.addView(label("Último app",large?19:16));
+            int side=px(recent?60:top?84:60);
             card.addView(icon,side,side);
             if(editing&&fav.contains(p))title="★ "+title;
         }else edit=card;
-        TextView text=label(title,top?21:18);
+        TextView text=label(title,large?25:top?21:18);
         text.setPadding(px(8),px(6),px(8),0);
         card.addView(text);
+        String info=button?(editing?"Concluir edição":"Escolha até cinco favoritos"):editing?
+            (fav.contains(p)?"Remover dos favoritos · ":"Adicionar aos favoritos · ")+appName(p):
+            (p.equals(last)?"Reabrir ":"Abrir ")+appName(p)+(advanced?"    ·    Segure OK para organizar":"");
+        card.setContentDescription(info);
         action(card,v->{
             if(button){editing=!editing;selected="";draw();return;}
             selected=(editing?"grid":top?"fav":"grid")+p;
             if(editing){toggle(p);return;}
             ActivityInfo a=apps.get(p).activityInfo;
-            open(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER)
-                .setClassName(p,a.name).addFlags(Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED));
+            if(open(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER)
+                .setClassName(p,a.name).addFlags(Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED))){
+                prefs.edit().putString("last",p).apply();
+            }
         });
         if(advanced && !editing){
             if(!button)card.setOnLongClickListener(v->{options(p);return true;});
@@ -350,9 +391,10 @@ public class Home extends Activity {
         return card;
     }
     void grid(List<String> items,boolean top){
-        for(int i=0;i<items.size();i+=6){
+        int columns=top?Math.max(6,items.size()):large?5:6;
+        for(int i=0;i<items.size();i+=columns){
             LinearLayout line=row(false);
-            for(int j=0;j<6;j++){
+            for(int j=0;j<columns;j++){
                 LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,px(top?158:122),1);
                 if(j>0)lp.leftMargin=px(16);
                 line.addView(i+j<items.size()?tile(items.get(i+j),top):new Space(this),lp);
@@ -369,6 +411,9 @@ public class Home extends Activity {
         }
     }
     void draw(){
+        sizeButton.setContentDescription(large?"Restaurar texto normal":"Aumentar texto e usar cinco colunas");
+        sizeButton.setTextColor(large?0xff92ff9c:Color.WHITE);
+        hint.setTextSize(0,px(large?23:18));
         mode.setText(advanced?"Voltar ao Simples":"Ativar Avançado");
         hint.setText(advanced&&!editing?"↑   Acesso rápido          ↓   Aplicativos e Play Store          Segure OK   Organizar          Voltar   Início":"Setas   Navegar          OK   Selecionar          Voltar   Retornar");
         body.removeAllViews();
@@ -376,6 +421,7 @@ public class Home extends Activity {
         heading("Favoritos");
         List<String> top=new ArrayList<>(fav);
         top.add(null);
+        if(!editing&&!last.isEmpty()&&!fav.contains(last))top.add(last);
         grid(top,true);
         heading(editing?"OK para adicionar ou remover   ·   "+fav.size()+" de 5":"Todos os aplicativos");
         List<String> all=new ArrayList<>(apps.keySet());

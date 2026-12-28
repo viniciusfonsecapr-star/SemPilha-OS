@@ -1,4 +1,8 @@
-# SemPilha OS 0.7
+# SemPilha OS 0.8
+
+- O rodapé descreve a ação do item em foco.
+- Use **Aa** na barra superior ou o painel do modo Avançado para alternar entre texto normal e grande. A grade passa de seis para cinco colunas. O tamanho dos títulos, dos nomes dos aplicativos e da dica fica salvo.
+- **Último app** mostra o aplicativo mais recente aberto pela grade ou pelos favoritos. Se já for favorito, o cartão recebe a indicação sem mudar de posição. Caso contrário, o atalho aparece após Editar, sem consumir uma vaga. O launcher guarda somente o identificador mais recente no aparelho e limpa a referência se o app deixar de aparecer. O atalho abre o aplicativo, sem garantia de retomar o conteúdo.
 
 Launcher para Android TV e Google TV com navegação pelo controle, favoritos e atalhos para entradas da TV. Sem anúncios, acesso próprio à internet ou instalação automática. Mantém o Android e o launcher de fábrica.
 

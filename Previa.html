@@ -54,8 +54,25 @@ header button:nth-of-type(5)::before{background-image:url("data:image/svg+xml,%3
 }
 header strong{margin-right:0}
 header time{margin:0 auto 0 .65vw;padding-left:1.35vw;border-left:1px solid #47604e;color:#ddffe2;font-size:3.1vw;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+header{gap:.55vw}
+header button{padding:.94vw .62vw}
+#size[aria-pressed=true]{color:#92ff9c}
+#favorites button{flex:1;max-width:14.06vw;min-width:0}
+#favorites button.recent i{width:4.6vw}
+.recent span{font-size:1.18vw;color:#adffb6}
+body{padding-bottom:6vw}
+footer{position:fixed;bottom:0;left:0;right:0;margin:0;padding:1.2vw 4.7vw 1.5vw;background:#101416;z-index:2;font-size:1.5vw}
+h2{margin-top:1.45vw}
+section{margin-bottom:.8vw}
+button{scroll-margin-block:6vw}
+.large h2{font-size:2.4vw}
+.large section:not(#favorites) button{width:17.1vw;height:10vw;font-size:2vw}
+.large #favorites button{font-size:1.95vw}
+.large footer{font-size:1.86vw}
+.large .recent span{font-size:1.5vw}
+.large section button{line-height:1.1}
 </style>
-<header><img src="docs/simbolo.svg" alt=""><strong>SemPilha OS</strong><time></time><button id="inputs">Entradas</button><button>Play Store</button><button>Configurações</button><button id="mode">Ativar Avançado</button><button id="intro">Boas-vindas</button></header>
+<header><img src="docs/simbolo.svg" alt=""><strong>SemPilha OS</strong><time></time><button id="inputs">Entradas</button><button>Play Store</button><button>Configurações</button><button id="mode">Ativar Avançado</button><button id="intro">Boas-vindas</button><button id="size" aria-label="Tamanho do texto">Aa</button></header>
 <main></main>
 <footer><kbd>← ↑ ↓ →</kbd>Navegar <kbd>Enter</kbd>Selecionar <kbd>Esc</kbd>Voltar <small>Prévia para PC</small></footer>
 <dialog aria-labelledby="hdmi"><h2 id="hdmi">Entradas HDMI</h2>
@@ -103,6 +120,28 @@ $('#skip').onclick=()=>{welcome.close();$('#favorites button').focus()}
 welcome.querySelectorAll('button:not(#skip)').forEach(b=>b.onclick=()=>{
  $('#result').textContent=b.dataset.url?'Simulação · Ficha do Downloader by AFTVnews':'Simulação · Busca na Play Store por '+b.textContent.split(' · ')[1]
 })
+let large=false,last=-1
+try{large=localStorage.large==='yes';last=Number(localStorage.last??-1)}catch{}
+function resizeText(){
+ large=!large
+ try{localStorage.large=large?'yes':'no'}catch{notice('Alteração válida só nesta sessão')}
+ render()
+}
+$('#size').onclick=resizeText
+document.addEventListener('focusin',e=>{
+ const b=e.target
+ if(!b.matches('header button,main button'))return
+ const tips={inputs:'Escolha a entrada HDMI do console ou da TV a cabo.',mode:'Alterne entre os modos Simples e Avançado.',intro:'Veja sugestões de apps e escolha o que buscar.',size:large?'Restaurar texto normal':'Aumentar texto e usar cinco colunas',edit:editing?'Concluir edição':'Escolha até cinco favoritos',store:'Procure aplicativos na Play Store.'}
+ let tip=tips[b.id]
+ if(!tip&&b.closest('header'))tip=b.textContent==='Play Store'?tips.store:'Ajuste imagem, som e rede da TV.'
+ if(!tip){
+  const n=Number(b.id.slice(3))
+  tip=(editing?(favorites.includes(n)?'Remover dos favoritos · ':'Adicionar aos favoritos · '):n===last?'Reabrir ':'Abrir ')+apps[n][0]
+  if(advanced&&!editing)tip+='    ·    Segure Enter para organizar'
+ }
+ $('footer').innerHTML='<kbd>Enter</kbd><span></span><small>Esc · Voltar</small>'
+ $('footer span').textContent=tip
+})
 function switchMode(){
  advanced=!advanced
  editing=false
@@ -126,7 +165,7 @@ function quick(){
  show('Acesso rápido',[
   ['Entradas HDMI',()=>panel.showModal()],
   ...['Rede','Som','Configurações'].map(name=>[name,()=>demo(name)]),
-  ['Voltar ao Simples',switchMode],['Boas-vindas',greet]])
+  ['Voltar ao Simples',switchMode],['Boas-vindas',greet],[large?'Texto normal':'Texto grande',resizeText]])
 }
 function save(n){
  try{localStorage.brisaFav=JSON.stringify(favorites)}catch{notice('Alteração válida só nesta sessão')}
@@ -147,10 +186,16 @@ function options(n){
 }
 function card(n,group){
  let [name,mark,bg,fg='fff']=apps[n]
- return '<button id="'+group+n+'" onclick="choose('+n+')"><i style="--bg:#'+bg+';--fg:#'+fg+'">'+mark+'</i>'+(editing&&favorites.includes(n)?'★ ':'')+name+'</button>'
+ const recent=group==='fav'&&n===last&&!editing
+ return '<button class="'+(recent?'recent':'')+'" id="'+group+n+'" onclick="choose('+n+')">'+(recent?'<span>Último app</span>':'')+'<i style="--bg:#'+bg+';--fg:#'+fg+'">'+mark+'</i>'+(editing&&favorites.includes(n)?'★ ':'')+name+'</button>'
 }
 function choose(n){
- if(!editing)return demo(apps[n][0])
+ if(!editing){
+  last=n
+  try{localStorage.last=n}catch{}
+  render("#"+document.activeElement.id)
+  return demo(apps[n][0])
+ }
  if(favorites.includes(n))favorites=favorites.filter(v=>v!==n)
  else if(favorites.length<5)favorites.push(n)
  else return notice('Remova um favorito primeiro')
@@ -158,15 +203,17 @@ function choose(n){
  render('#app'+n)
 }
 function render(target){
+ document.body.classList.toggle("large",large)
+ $("#size").setAttribute("aria-pressed",String(large))
  document.body.classList.toggle('advanced',advanced)
  $('#mode').textContent=advanced?'Voltar ao Simples':'Ativar Avançado'
  $('footer').innerHTML=advanced&&!editing?'<kbd>↑</kbd>Acesso rápido <kbd>↓</kbd>Apps e Play Store <kbd>Segure Enter</kbd>Organizar <kbd>Esc</kbd>Voltar <small>Prévia para PC</small>':footer
  let html='<h2>Favoritos</h2><section id="favorites">'+favorites.map(n=>card(n,'fav')).join('')+
- '<button id="edit">'+(editing?'Concluir':'+ Editar')+'</button></section><h2>'+
+ '<button id="edit">'+(editing?'Concluir':'+ Editar')+'</button>'+(!editing&&apps[last]&&!favorites.includes(last)?card(last,'fav'):'')+'</section><h2>'+
  (editing?'Enter para adicionar ou remover · '+favorites.length+' de 5':'Todos os aplicativos')+'</h2>'
  const all=apps.map((_,n)=>card(n,'app'))
  if(advanced&&!editing)all.unshift('<button id="store" onclick="demo(\'Play Store\')"><i style="--bg:#ecfffa;--fg:#138973">▷</i>Play Store</button>')
- for(let n=0;n<all.length;n+=6)html+='<section>'+all.slice(n,n+6).join('')+'</section>'
+ const columns=large?5:6; for(let n=0;n<all.length;n+=columns)html+='<section>'+all.slice(n,n+columns).join('')+'</section>'
  $('main').innerHTML=html
  $('#edit').onclick=()=>{editing=!editing;render(editing?'#app0':null)}
  $(target||'#favorites button').focus()
