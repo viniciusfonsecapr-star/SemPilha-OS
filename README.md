@@ -26,6 +26,19 @@ O modo, o tamanho do texto e a ordem dos favoritos ficam salvos no aparelho. O c
 
 **Versão 0.9 para testes** · Android TV ou Google TV com Android 6 ou superior. Não funciona em Roku TV, webOS ou Tizen. A marca da TV, por si só, não determina o sistema.
 
+<table>
+  <tr>
+    <td align="center" width="210">
+      <img src="docs/qr-download-v09.png" alt="QR Code para baixar SemPilha OS v0.9" width="170" /><br />
+      <sub>Escaneie para baixar o <code>tv.apk</code></sub>
+    </td>
+    <td>
+      <strong>Download direto:</strong> <a href="https://github.com/viniciusfonsecapr-star/SemPilha-OS/releases/download/v0.9/tv.apk">tv.apk (v0.9)</a><br />
+      Aponte a câmera do celular para baixar o APK e depois transfira para a TV via pendrive ou aplicativo de envio.
+    </td>
+  </tr>
+</table>
+
 1. Baixe [tv.apk na publicação oficial do projeto](https://github.com/viniciusfonsecapr-star/SemPilha-OS/releases/tag/v0.9). Pelo celular, salve o arquivo e transfira para a TV. Você também pode usar um pendrive compatível com o aparelho.
 2. Abra o arquivo **na TV**. Se o Android pedir, autorize apenas o aplicativo usado para abrir o APK e revogue a permissão depois da instalação.
 3. Escolha **Abrir**. Teste primeiro como aplicativo, com a tela de fábrica habilitada. Se preferir, pule as boas-vindas. O botão **Boas-vindas** permite voltar a elas.
