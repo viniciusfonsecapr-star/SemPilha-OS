@@ -2,9 +2,9 @@
 
 ![SemPilha OS na TV, com o controle e a fileira de favoritos](docs/banner.png)
 
-**[Baixar o APK de teste](https://github.com/viniciusfonsecapr-star/Sem-Pilha-OS/releases/download/v0.9/tv.apk)** · [Experimentar no navegador](https://viniciusfonsecapr-star.github.io/Sem-Pilha-OS/Previa.html) · [Conhecer o projeto](https://viniciusfonsecapr-star.github.io/Sem-Pilha-OS/) · [Relatar um problema](https://github.com/viniciusfonsecapr-star/Sem-Pilha-OS/issues)
+**[Baixar o APK de teste](https://github.com/viniciusfonsecapr-star/SemPilha-OS/releases/download/v0.9/tv.apk)** · [Experimentar no navegador](https://viniciusfonsecapr-star.github.io/SemPilha-OS/Previa.html) · [Conhecer o projeto](https://viniciusfonsecapr-star.github.io/SemPilha-OS/) · [Relatar um problema](https://github.com/viniciusfonsecapr-star/SemPilha-OS/issues)
 
-**100 PLOS** é o projeto do **SemPilha OS**, um launcher em português para quem quer ligar a TV e encontrar seus aplicativos sem percorrer fileiras de recomendações. Você já sabe usar o básico se conhece as setas, o OK e o botão Voltar.
+**SemPilha OS** é o sistema (launcher) leve em português do ecossistema SemPilha, um launcher em português para quem quer ligar a TV e encontrar seus aplicativos sem percorrer fileiras de recomendações. Você já sabe usar o básico se conhece as setas, o OK e o botão Voltar.
 
 O launcher usa os aplicativos instalados na TV. O Android, a Play Store e a tela de fábrica continuam disponíveis. Não há anúncios, vídeos de fundo nem permissão de internet no launcher. Os apps externos têm requisitos próprios.
 
@@ -26,7 +26,7 @@ O modo, o tamanho do texto e a ordem dos favoritos ficam salvos no aparelho. O c
 
 **Versão 0.9 para testes** · Android TV ou Google TV com Android 6 ou superior. Não funciona em Roku TV, webOS ou Tizen. A marca da TV, por si só, não determina o sistema.
 
-1. Baixe [tv.apk na publicação oficial do projeto](https://github.com/viniciusfonsecapr-star/Sem-Pilha-OS/releases/tag/v0.9). Pelo celular, salve o arquivo e transfira para a TV. Você também pode usar um pendrive compatível com o aparelho.
+1. Baixe [tv.apk na publicação oficial do projeto](https://github.com/viniciusfonsecapr-star/SemPilha-OS/releases/tag/v0.9). Pelo celular, salve o arquivo e transfira para a TV. Você também pode usar um pendrive compatível com o aparelho.
 2. Abra o arquivo **na TV**. Se o Android pedir, autorize apenas o aplicativo usado para abrir o APK e revogue a permissão depois da instalação.
 3. Escolha **Abrir**. Teste primeiro como aplicativo, com a tela de fábrica habilitada. Se preferir, pule as boas-vindas. O botão **Boas-vindas** permite voltar a elas.
 4. Use **OK** para abrir, **Voltar** para retornar e **Home** para testar a tela inicial. Alguns fabricantes reservam Home para o launcher original. Não desative componentes do sistema.
@@ -70,7 +70,7 @@ A grade lista uma atividade de TV por pacote compatível com `LEANBACK_LAUNCHER`
 
 ### Prévia e testes
 
-Baixe o [projeto completo em ZIP](https://github.com/viniciusfonsecapr-star/Sem-Pilha-OS/archive/refs/heads/main.zip), extraia e abra `index.html`. A prévia usa armazenamento local e simula a abertura de aplicativos. Para executar os testes, use Node.js, npm e Microsoft Edge instalados.
+Baixe o [projeto completo em ZIP](https://github.com/viniciusfonsecapr-star/SemPilha-OS/archive/refs/heads/main.zip), extraia e abra `index.html`. A prévia usa armazenamento local e simula a abertura de aplicativos. Para executar os testes, use Node.js, npm e Microsoft Edge instalados.
 
 ```sh
 npm ci
@@ -95,10 +95,10 @@ Mantenha a chave e a senha geradas em `build/` fora do Git. Uma compilação com
 ## Ecossistema SemPilha
 
 - **[Site oficial (SemPilha OS + Controle de TV)](https://sempilha-site-preview.vercel.app)**
-- **[SemPilha Controle de TV (App Android)](https://github.com/viniciusfonsecapr-star/SemPilha)** — controle remoto Wi-Fi, IR e Bluetooth para celular
+- **[SemPilha Controle de TV (App Android)](https://github.com/viniciusfonsecapr-star/SemPilha-Controle)** — controle remoto Wi-Fi, IR e Bluetooth para celular
 
 ## Colabore com um teste
 
-Ao [abrir uma issue](https://github.com/viniciusfonsecapr-star/Sem-Pilha-OS/issues/new), informe modelo, versão do Android, tipo de controle, passos e resultado esperado. Oculte contas, endereços de rede, números de série e códigos de pareamento.
+Ao [abrir uma issue](https://github.com/viniciusfonsecapr-star/SemPilha-OS/issues/new), informe modelo, versão do Android, tipo de controle, passos e resultado esperado. Oculte contas, endereços de rede, números de série e códigos de pareamento.
 
 O código está disponível para consulta pública. O autor ainda não definiu uma licença de redistribuição.
